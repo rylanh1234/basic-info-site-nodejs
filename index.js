@@ -16,9 +16,42 @@ const server = http.createServer(function (req, res) {
             }
         });
 
-    } else {
-        res.writeHead(404, { "Content-Type": "text/html" });
-        res.end("<h1>404 Page </h1>");
+    }
+    else if (req.url === "/about") {
+        const filePath = path.join(__dirname, "about.html");
+        fs.readFile(filePath, (err, content) => {
+            if (err) {
+                res.writeHead(500, { "Content-Type": "text/html" });
+                res.end("<h1>500 Server Error</h1>");
+            } else {
+                res.writeHead(200, { 'Content-Type': 'text/html' });
+                res.end(content);
+            }
+        });
+    }
+    else if (req.url === "/contact-me") {
+        const filePath = path.join(__dirname, "contact-me.html");
+        fs.readFile(filePath, (err, content) => {
+            if (err) {
+                res.writeHead(500, { "Content-Type": "text/html" });
+                res.end("<h1>500 Server Error</h1>");
+            } else {
+                res.writeHead(200, { 'Content-Type': 'text/html' });
+                res.end(content);
+            }
+        });
+    }
+    else {
+        const filePath = path.join(__dirname, "404.html");
+        fs.readFile(filePath, (err, content) => {
+            if (err) {
+                res.writeHead(500, { "Content-Type": "text/html" });
+                res.end("<h1>500 Server Error</h1>");
+            } else {
+                res.writeHead(404, { 'Content-Type': 'text/html' });
+                res.end(content);
+            }
+        });
     }
 });
 
